@@ -1,0 +1,604 @@
+{
+  "info": {
+    "name": "Drone Delivery API",
+    "description": "Collection covering the core authentication, order, drone, and admin workflows for the drone delivery backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login as End User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"End User\",\n  \"type\": \"enduser\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "const setVar = (key, value) => {",
+                  "  if (value === undefined) { return; }",
+                  "  if (pm.environment) { pm.environment.set(key, value); }",
+                  "  if (pm.collectionVariables) { pm.collectionVariables.set(key, value); }",
+                  "};",
+                  "setVar('endUserToken', json?.accessToken);",
+                  "setVar('endUserId', json?.user?.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as Drone Operator",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Drone Alpha\",\n  \"type\": \"drone\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "const setVar = (key, value) => {",
+                  "  if (value === undefined) { return; }",
+                  "  if (pm.environment) { pm.environment.set(key, value); }",
+                  "  if (pm.collectionVariables) { pm.collectionVariables.set(key, value); }",
+                  "};",
+                  "setVar('droneToken', json?.accessToken);",
+                  "setVar('droneUserId', json?.user?.id);",
+                  "setVar('droneId', json?.user?.drone?.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Control Tower\",\n  \"type\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "const setVar = (key, value) => {",
+                  "  if (value === undefined) { return; }",
+                  "  if (pm.environment) { pm.environment.set(key, value); }",
+                  "  if (pm.collectionVariables) { pm.collectionVariables.set(key, value); }",
+                  "};",
+                  "setVar('adminToken', json?.accessToken);",
+                  "setVar('adminUserId', json?.user?.id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{endUserToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"originLat\": 0,\n  \"originLng\": 0,\n  \"destLat\": 1,\n  \"destLng\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "const setVar = (key, value) => {",
+                  "  if (value === undefined) { return; }",
+                  "  if (pm.environment) { pm.environment.set(key, value); }",
+                  "  if (pm.collectionVariables) { pm.collectionVariables.set(key, value); }",
+                  "};",
+                  "setVar('orderId', json?.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Order Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{endUserToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Withdraw Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{endUserToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/withdraw/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "withdraw",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Drones",
+      "item": [
+        {
+          "name": "Reserve Nearest Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{droneToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitude\": 0,\n  \"longitude\": 0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/drones/reserve-job",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "drones",
+                "reserve-job"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "const setVar = (key, value) => {",
+                  "  if (value === undefined) { return; }",
+                  "  if (pm.environment) { pm.environment.set(key, value); }",
+                  "  if (pm.collectionVariables) { pm.collectionVariables.set(key, value); }",
+                  "};",
+                  "setVar('reservedOrderId', json?.id);",
+                  "setVar('assignedDroneId', json?.assignedDroneId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Grab Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{droneToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/drones/grab-order/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "drones",
+                "grab-order",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Heartbeat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{droneToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitude\": 1,\n  \"longitude\": 1,\n  \"status\": \"busy\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/drones/heartbeat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "drones",
+                "heartbeat"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Broken",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{droneToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/drones/mark-broken",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "drones",
+                "mark-broken"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "const setVar = (key, value) => {",
+                  "  if (value === undefined) { return; }",
+                  "  if (pm.environment) { pm.environment.set(key, value); }",
+                  "  if (pm.collectionVariables) { pm.collectionVariables.set(key, value); }",
+                  "};",
+                  "setVar('releasedOrderId', json?.releasedOrder?.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Current Order",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{droneToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/drones/current-order",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "drones",
+                "current-order"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Order Destination",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"destLat\": 2,\n  \"destLng\": 2\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Drones",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/drones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "drones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Drone Broken",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/drones/{{assignedDroneId}}/broken",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "drones",
+                "{{assignedDroneId}}",
+                "broken"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Drone Fixed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/drones/{{assignedDroneId}}/fixed",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "drones",
+                "{{assignedDroneId}}",
+                "fixed"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "endUserToken",
+      "value": ""
+    },
+    {
+      "key": "droneToken",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "endUserId",
+      "value": ""
+    },
+    {
+      "key": "droneUserId",
+      "value": ""
+    },
+    {
+      "key": "adminUserId",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "reservedOrderId",
+      "value": ""
+    },
+    {
+      "key": "assignedDroneId",
+      "value": ""
+    },
+    {
+      "key": "releasedOrderId",
+      "value": ""
+    },
+    {
+      "key": "droneId",
+      "value": ""
+    }
+  ]
+}
