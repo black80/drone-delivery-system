@@ -6,7 +6,6 @@ NestJS service that manages end-user orders, drone operations, and admin tooling
 
 ```bash
 docker compose up --build
-docker compose exec api npm run migration:run
 ```
 
 API is available on `http://localhost:3000` and uses JWT auth. Default database credentials are defined in `docker-compose.yml`.
@@ -16,7 +15,6 @@ API is available on `http://localhost:3000` and uses JWT auth. Default database 
 ```bash
 npm install
 cp .env.example .env
-npm run migration:run
 npm run start:dev
 ```
 
