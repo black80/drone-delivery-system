@@ -4,6 +4,7 @@ import { User } from './entities/user.entity';
 import { Drone } from './entities/drone.entity';
 import { Order } from './entities/order.entity';
 import { DroneHandoff } from './entities/drone-handoff.entity';
+import { InitialSchema1763805175219 } from './migrations/1763805175219-InitialSchema';
 
 const AppDataSource = new DataSource({
   type: 'postgres',
@@ -13,7 +14,7 @@ const AppDataSource = new DataSource({
   password: process.env.DB_PASSWORD || 'postgres',
   database: process.env.DB_NAME || 'drone_delivery',
   entities: [User, Drone, Order, DroneHandoff],
-  migrations: ['src/database/migrations/*.ts'],
+  migrations: [InitialSchema1763805175219],
   synchronize: false,
   migrationsRun:true,
   logging: process.env.TYPEORM_LOGGING === 'true'
