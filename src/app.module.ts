@@ -10,6 +10,7 @@ import { User } from './database/entities/user.entity';
 import { Drone } from './database/entities/drone.entity';
 import { Order } from './database/entities/order.entity';
 import { DroneHandoff } from './database/entities/drone-handoff.entity';
+import { InitialSchema1763805175219 } from './database/migrations/1763805175219-InitialSchema';
 
 @Module({
   imports: [
@@ -23,8 +24,9 @@ import { DroneHandoff } from './database/entities/drone-handoff.entity';
         password: process.env.DB_PASSWORD || 'postgres',
         database: process.env.DB_NAME || 'drone_delivery',
         entities: [User, Drone, Order, DroneHandoff],
+        migrations:[InitialSchema1763805175219],
         synchronize: false,
-        migrationsRun: false,
+        migrationsRun: true,
         logging: process.env.TYPEORM_LOGGING === 'true'
       })
     }),
